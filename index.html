@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>北九州 8天7夜 親子輕鬆自駕之旅</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2b5c8f;
+            --secondary-color: #e67e22;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-muted: #666666;
+            --border-color: #e9ecef;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 80px;
+        }
+
+        /* Top Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 18px 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tab Content Display */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Day Selector Cards */
+        .day-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding: 5px 0 12px 0;
+            margin-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .day-btn {
+            flex: 0 0 auto;
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .day-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Timeline Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .badge {
+            background: #eef5ff;
+            color: var(--primary-color);
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        /* Timeline Items */
+        .timeline {
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background: #e0e0e0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -18px;
+            top: 5px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+        }
+
+        .time {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .item-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 2px 0;
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        /* Map Button Fix */
+        .btn-map {
+            display: inline-block;
+            background: #4285F4;
+            color: white !important;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 4px;
+            position: relative;
+            z-index: 5;
+            cursor: pointer;
+        }
+
+        /* Info List */
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .info-detail {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Checklist */
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Bottom Nav Fix */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 9999;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            gap: 3px;
+            cursor: pointer;
+            width: 20%;
+            height: 100%;
+            background: none;
+            border: none;
+            outline: none;
+        }
+
+        .nav-btn i {
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .nav-btn span {
+            pointer-events: none;
+        }
+
+        .nav-btn.active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🇯🇵 北九州 8 天 7 夜親子之旅</h1>
+        <p>2026/09/04 - 09/11 ｜ 3 大 1 小自駕輕鬆版</p>
+    </header>
+
+    <div class="container">
+
+        <!-- TAB 1: 行程 -->
+        <div id="tab-itinerary" class="tab-content active">
+            <div class="day-nav">
+                <button class="day-btn active" onclick="showDay(1)">D1 (9/4)</button>
+                <button class="day-btn" onclick="showDay(2)">D2 (9/5)</button>
+                <button class="day-btn" onclick="showDay(3)">D3 (9/6)</button>
+                <button class="day-btn" onclick="showDay(4)">D4 (9/7)</button>
+                <button class="day-btn" onclick="showDay(5)">D5 (9/8)</button>
+                <button class="day-btn" onclick="showDay(6)">D6 (9/9)</button>
+                <button class="day-btn" onclick="showDay(7)">D7 (9/10)</button>
+                <button class="day-btn" onclick="showDay(8)">D8 (9/11)</button>
+            </div>
+
+            <!-- Day 1 -->
+            <div id="day-1" class="day-schedule">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Day 1：抵達福岡 ➔ 博多運河城</span>
+                        <span class="badge">搭車/步行</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">14:15 - 17:35</div>
+                            <div class="item-title">✈️ CI128 班機抵達福岡</div>
+                            <div class="item-desc">桃園機場 (TPE) 直飛 福岡機場 (FUK)。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">17:35 - 18:45</div>
+                            <div class="item-title">🚕 入境、搭計程車前往飯店</div>
+                            <div class="item-desc">提取行李，直接搭計程車直達飯店（約 15 分鐘，車資約 ¥2,000）。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">18:45 - 19:30</div>
+                            <div class="item-title">🏨 Montan HAKATA Hostel Check-in</div>
+                            <div class="item-desc">辦理入住、放置行李。</div>
+                            <a href="https://maps.google.com/?q=Montan+HAKATA+Hostel" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">19:30 - 21:30</div>
+                            <div class="item-title">🛍️ 博多運河城 & 晚餐</div>
+                            <div class="item-desc">散步至博多運河城看水舞秀，晚餐推薦拉麵競技場或一蘭拉麵（方碗限定）。</div>
+                            <a href="https://maps.google.com/?q=Canal+City+Hakata" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div id="day-2" class="day-schedule" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Day 2：博多取車 ➔ 鳥栖 Outlet ➔ 豪斯登堡</span>
+                        <span class="badge">自駕啟動</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">08:30 - 09:30</div>
+                            <div class="item-title">🚗 博多站前取車</div>
+                            <div class="item-desc">退房、取車、安裝兒童安全座椅。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">10:30 - 14:00</div>
+                            <div class="item-title">🛍️ 鳥栖 Premium Outlets</div>
+                            <div class="item-desc">車程約 45 分鐘。逛街購物與享用午餐。</div>
+                            <a href="https://maps.google.com/?q=Tosu+Premium+Outlets" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">15:30 - 16:00</div>
+                            <div class="item-title">🏨 Hotel Okura JR Huis Ten Bosch</div>
+                            <div class="item-desc">車程約 1.5 小時。辦理 Check-in。</div>
+                            <a href="https://maps.google.com/?q=Hotel+Okura+JR+Huis+Ten+Bosch" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">16:00 - 21:00</div>
+                            <div class="item-title">🏰 豪斯登堡園區</div>
+                            <div class="item-desc">進園遊玩，傍晚欣賞夜間璀璨燈光秀。晚餐可吃佐世保漢堡 Hikari。</div>
+                            <a href="https://maps.google.com/?q=Huis+Ten+Bosch" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div id="day-3" class="day-schedule" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Day 3：豪斯登堡 ➔ 由布院 ➔ 別府溫泉</span>
+                        <span class="badge">自駕</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">10:00 - 12:00</div>
+                            <div class="item-title">🚗 出發前往由布院</div>
+                            <div class="item-desc">車程約 2 小時（行經大分自動車道）。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">12:00 - 15:30</div>
+                            <div class="item-title">♨️ 湯之坪街道 & 金鱗湖</div>
+                            <div class="item-desc">漫步小鎮，午餐推薦「由布院釜飯 心」、B-speak 蛋糕卷。</div>
+                            <a href="https://maps.google.com/?q=Kinrin+Lake" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">16:30 - 18:00</div>
+                            <div class="item-title">🏨 AMANEK BEPPU YULA-re Check-in</div>
+                            <div class="item-desc">車程約 45 分鐘，抵達別府。體驗頂樓無邊際足湯/溫泉。</div>
+                            <a href="https://maps.google.com/?q=AMANEK+BEPPU+YULA-re" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">18:30 - 20:00</div>
+                            <div class="item-title">🍣 晚餐：龜正 kuru-kuru 旋轉壽司</div>
+                            <div class="item-desc">別府人氣超高、新鮮高 CP 值的迴轉壽司。</div>
+                            <a href="https://maps.google.com/?q=Kamenosho+Sushi" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4 -->
+            <div id="day-4" class="day-schedule" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Day 4：大分海之卵水族館 ➔ 三麗鷗 Harmonyland</span>
+                        <span class="badge">自駕 / 親子樂園</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">09:30 - 12:30</div>
+                            <div class="item-title">🐬 大分海之卵水族館</div>
+                            <div class="item-desc">觸摸池、海豚表演，還有室內親子遊樂區 Asobeach。</div>
+                            <a href="https://maps.google.com/?q=Umitamago+Aquarium" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">13:00 - 17:00</div>
+                            <div class="item-title">🎀 三麗鷗 Harmonyland</div>
+                            <div class="item-desc">車程約 30 分鐘。Hello Kitty 與粉紅主題樂園，非常適合 3 歲小孩。</div>
+                            <a href="https://maps.google.com/?q=Harmonyland+Oita" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">17:30 - 18:30</div>
+                            <div class="item-title">🏨 MURE Beppu Check-in</div>
+                            <div class="item-desc">入住極具質感的溫泉飯店。</div>
+                            <a href="https://maps.google.com/?q=MURE+Beppu" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">18:30</div>
+                            <div class="item-title">🍲 晚餐：地獄蒸工房 鐵輪</div>
+                            <div class="item-desc">體驗利用地熱蒸氣 DIY 烹煮溫泉食材。</div>
+                            <a href="https://maps.google.com/?q=Jigoku+Mushi+Kobo+Kannawa" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 5 -->
+            <div id="day-5" class="day-schedule" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Day 5：九州自然動物園 ➔ 別府地獄 ➔ 別府塔</span>
+                        <span class="badge">自駕</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">09:15 - 13:00</div>
+                            <div class="item-title">🦁 九州自然動物園 African Safari</div>
+                            <div class="item-desc">搭乘叢林巴士餵食獅子大象，可愛動物區體驗。</div>
+                            <a href="https://maps.google.com/?q=African+Safari+Oita" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">13:30 - 16:30</div>
+                            <div class="item-title">♨️ 別府地獄巡禮</div>
+                            <div class="item-desc">參觀最著名的「海地獄」與「鬼石坊主地獄」，品嚐地獄蒸蛋與溫泉布丁。</div>
+                            <a href="https://maps.google.com/?q=Umi+Jigoku" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">17:00</div>
+                            <div class="item-title">🏨 REX Hotel Beppu Check-in</div>
+                            <div class="item-desc">入住無敵海景溫泉飯店。</div>
+                            <a href="https://maps.google.com/?q=REX+Hotel+Beppu" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">18:30 - 20:00</div>
+                            <div class="item-title">🗼 別府塔觀景台 (Beppu Tower)</div>
+                            <div class="item-desc">登上別府塔俯瞰別府灣與市區美麗夜景。</div>
+                            <a href="https://maps.google.com/?q=Beppu+Tower" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 6 -->
+            <div id="day-6" class="day-schedule" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Day 6：太宰府 ➔ LaLaport 福岡 ➔ 還車</span>
+                        <span class="badge">自駕 ➔ 還車</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">10:30 - 13:00</div>
+                            <div class="item-title">⛩️ 太宰府天滿宮</div>
+                            <div class="item-desc">參觀天滿宮、表參道商店街散步與享用午餐。</div>
+                            <a href="https://maps.google.com/?q=Dazaifu+Tenmangu" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">13:30 - 16:30</div>
+                            <div class="item-title">🤖 LaLaport 福岡（超順路）</div>
+                            <div class="item-desc">開車直達購物中心，看 1:1 實物大鋼彈立像、橡子共和國採購。</div>
+                            <a href="https://maps.google.com/?q=Mitsui+Shopping+Park+LaLaport+Fukuoka" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">17:00 - 18:00</div>
+                            <div class="item-title">🏨 飯店 Check-in & 歸還租車</div>
+                            <div class="item-desc">至 Hotel Tousumi Fukuoka 入住，並前往博多站前順利辦理還車。</div>
+                            <a href="https://maps.google.com/?q=Hotel+Tousumi+Fukuoka" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">18:30 - 21:00</div>
+                            <div class="item-title">🍲 晚餐：博多運河城</div>
+                            <div class="item-desc">無車輕鬆負擔，散步或搭短程計程車至運河城用餐與看夜間水舞秀。</div>
+                            <a href="https://maps.google.com/?q=Canal+City+Hakata" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 7 -->
+            <div id="day-7" class="day-schedule" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Day 7：天神地下街 ➔ 博多車站採購日</span>
+                        <span class="badge">地鐵/公車</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">10:00 - 14:30</div>
+                            <div class="item-title">🛍️ 天神地下街 & 天神商圈</div>
+                            <div class="item-desc">搭地鐵至天神，漫步全日本極具質感的地下街。</div>
+                            <a href="https://maps.google.com/?q=Tenjin+Chikagai" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">15:00 - 18:30</div>
+                            <div class="item-title">🏬 JR 博多城 / AMU PLAZA</div>
+                            <div class="item-desc">返回博多站前做最後藥妝補貨與名產採購。</div>
+                            <a href="https://maps.google.com/?q=JR+Hakata+City" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">19:00</div>
+                            <div class="item-title">👅 晚餐：牛舌炭燒 利久 或 博多一雙拉麵</div>
+                            <div class="item-desc">位於博多車站 10F くうてん美食街。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 8 -->
+            <div id="day-8" class="day-schedule" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Day 8：大濠公園 ➔ 福岡機場 ➔ 賦歸</span>
+                        <span class="badge">晚班機 (19:10)</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">10:00 - 13:00</div>
+                            <div class="item-title">🌳 大濠公園輕鬆遊</div>
+                            <div class="item-desc">湖畔散步、星巴克休息、踩天鵝船（小朋友極愛）。</div>
+                            <a href="https://maps.google.com/?q=Ohori+Park" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">13:30 - 16:30</div>
+                            <div class="item-title">🍱 午餐 & 博多站最後補貨</div>
+                            <div class="item-desc">吃博多拉麵，並回飯店取行李。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">16:30 - 17:00</div>
+                            <div class="item-title">🚕 前往福岡機場國際線</div>
+                            <div class="item-desc">搭計程車直達機場（約 15 分鐘）。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">19:10 - 20:35</div>
+                            <div class="item-title">✈️ CI0129 班機返台</div>
+                            <div class="item-desc">福岡 (FUK) 直飛 桃園機場 (TPE)。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAB 2: 交通 -->
+        <div id="tab-traffic" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🚗 租車自駕備忘（9/5 - 9/9）</span>
+                </div>
+                <ul class="info-list">
+                    <li>
+                        <div class="info-title">必備證件</div>
+                        <div class="info-detail">1. 台灣駕照正本<br>2. 日本駕照譯本<br>3. 護照</div>
+                    </li>
+                    <li>
+                        <div class="info-title">國道通行卡與 Pass</div>
+                        <div class="info-detail">租車時加租 <b>ETC 卡</b> 與 <b>KEP (Kyushu Expressway Pass)</b>。</div>
+                    </li>
+                    <li>
+                        <div class="info-title">兒童安全座椅</div>
+                        <div class="info-detail">日本法律規定 6 歲以下兒童必須使用安全座椅。</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">✈️ 航班資訊</span>
+                </div>
+                <ul class="info-list">
+                    <li>
+                        <div class="info-title">去程：CI0128</div>
+                        <div class="info-detail">9/4(三) 14:15 台北桃園 ➔ 17:35 福岡</div>
+                    </li>
+                    <li>
+                        <div class="info-title">回程：CI0129</div>
+                        <div class="info-detail">9/11(三) 19:10 福岡 ➔ 20:35 台北桃園</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 3: 住宿 -->
+        <div id="tab-hotels" class="tab-content">
+            <ul class="info-list">
+                <li>
+                    <div class="info-title">Day 1：Montan HAKATA Hostel</div>
+                    <div class="info-detail">地址：福岡県福岡市博多区博多駅東3-6-11</div>
+                    <a href="https://maps.google.com/?q=Montan+HAKATA+Hostel" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟地圖</a>
+                </li>
+                <li>
+                    <div class="info-title">Day 2：Hotel Okura JR Huis Ten Bosch</div>
+                    <div class="info-detail">地址：長崎県佐世保市ハウステンボス町10</div>
+                    <a href="https://maps.google.com/?q=Hotel+Okura+JR+Huis+Ten+Bosch" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟地圖</a>
+                </li>
+                <li>
+                    <div class="info-title">Day 3：AMANEK BEPPU YULA-re</div>
+                    <div class="info-detail">地址：大分県別府市駅前町6-35</div>
+                    <a href="https://maps.google.com/?q=AMANEK+BEPPU+YULA-re" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟地圖</a>
+                </li>
+                <li>
+                    <div class="info-title">Day 4：MURE Beppu</div>
+                    <div class="info-detail">地址：大分県別府市鉄輪上1063-1</div>
+                    <a href="https://maps.google.com/?q=MURE+Beppu" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟地圖</a>
+                </li>
+                <li>
+                    <div class="info-title">Day 5：REX Hotel Beppu</div>
+                    <div class="info-detail">地址：大分県別府市若草町13-21</div>
+                    <a href="https://maps.google.com/?q=REX+Hotel+Beppu" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟地圖</a>
+                </li>
+                <li>
+                    <div class="info-title">Day 6, 7：Hotel Tousumi Fukuoka</div>
+                    <div class="info-detail">地址：福岡県福岡市博多区博多駅東3-14-25</div>
+                    <a href="https://maps.google.com/?q=Hotel+Tousumi+Fukuoka" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟地圖</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- TAB 4: 雨天備案 -->
+        <div id="tab-rainy" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🎈 福岡麵包超人兒童博物館</span>
+                    <span class="badge">全室內景點</span>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="item-title">景點簡介</div>
+                        <div class="item-desc">位於中洲川端站直通的購物中心 5、6 樓，完全不怕下雨！有現場歌舞秀、果醬叔叔麵包店、球池與限定商品。</div>
+                    </li>
+                    <div class="timeline-item">
+                        <div class="item-title">實用資訊</div>
+                        <div class="item-desc">
+                            • <b>營業時間</b>：10:00 - 17:00<br>
+                            • <b>門票</b>：約 ¥2,000 - ¥2,200 / 人<br>
+                            • <b>交通</b>：地鐵「中洲川端站」6號出口直通。
+                        </div>
+                        <a href="https://maps.google.com/?q=Fukuoka+Anpanman+Children's+Museum" target="_blank" rel="noopener" class="btn-map"><i class="fa-solid fa-location-dot"></i> 開啟導航</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: 行李清單 -->
+        <div id="tab-checklist" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🧳 出國檢查清單</span>
+                </div>
+                <div class="check-item"><input type="checkbox"> <span>護照 (確認 6 個月以上效期)</span></div>
+                <div class="check-item"><input type="checkbox"> <span>台灣駕照正本 + 日本譯本</span></div>
+                <div class="check-item"><input type="checkbox"> <span>日圓現金 & 信用卡</span></div>
+                <div class="check-item"><input type="checkbox"> <span>日卡 eSIM / 漫遊確認</span></div>
+                <div class="check-item"><input type="checkbox"> <span>Visit Japan Web 填寫完成</span></div>
+                <div class="check-item"><input type="checkbox"> <span>兒童輕便推車</span></div>
+                <div class="check-item"><input type="checkbox"> <span>兒童常備藥品 & 防曬乳</span></div>
+                <div class="check-item"><input type="checkbox"> <span>充電線 & 行動電源</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="switchTab('itinerary', this)">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>行程</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('traffic', this)">
+            <i class="fa-solid fa-car"></i>
+            <span>交通</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('hotels', this)">
+            <i class="fa-solid fa-hotel"></i>
+            <span>住宿</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('rainy', this)">
+            <i class="fa-solid fa-cloud-showers-heavy"></i>
+            <span>雨天</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('checklist', this)">
+            <i class="fa-solid fa-list-check"></i>
+            <span>清單</span>
+        </button>
+    </nav>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabName, btnEl) {
+            var tabs = document.querySelectorAll('.tab-content');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            var navBtns = document.querySelectorAll('.nav-btn');
+            for (var j = 0; j < navBtns.length; j++) {
+                navBtns[j].classList.remove('active');
+            }
+
+            document.getElementById('tab-' + tabName).classList.add('active');
+            btnEl.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Day switching logic
+        function showDay(dayNum) {
+            var days = document.querySelectorAll('.day-schedule');
+            for (var i = 0; i < days.length; i++) {
+                days[i].style.display = 'none';
+            }
+
+            var dayBtns = document.querySelectorAll('.day-btn');
+            for (var j = 0; j < dayBtns.length; j++) {
+                dayBtns[j].classList.remove('active');
+            }
+
+            document.getElementById('day-' + dayNum).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
